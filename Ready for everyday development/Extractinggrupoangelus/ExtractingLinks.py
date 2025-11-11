@@ -64,11 +64,13 @@ def parse_page_data(soup, url):
             date_of_birth = 'N/A'
             date_of_death = 'N/A'
             
-            # Find the container for both dates
-            date_container = entry.find('div', class_='flex justify-between')
+            # Find the container for both dates using a CSS selector
+            # This is more robust as it finds elements that *contain* these classes,
+            # not an exact match.
+            date_container = entry.select_one('div.flex.justify-between') # <--- FIX
             if date_container:
-                # Find all 'font-semibold' spans within that container
-                spans = date_container.find_all('span', class_='font-semibold')
+                # Find all spans that *contain* 'font-semibold'
+                spans = date_container.find_all('span', class_=lambda c: c and 'font-semibold' in c)
                 
                 # Based on the HTML, DOB is first, DOD is second
                 if len(spans) > 0:
