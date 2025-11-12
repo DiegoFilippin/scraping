@@ -1,5 +1,6 @@
 import subprocess
 from pathlib import Path
+import sys
 
 # --- Configuration ---
 # The name of your main folder
@@ -38,7 +39,7 @@ else:
                     # and set the 'cwd' (current working directory)
                     # to the subfolder.
                     subprocess.run(
-                        ["python", SCRIPT_TO_RUN],  # The command
+                        [sys.executable, SCRIPT_TO_RUN],  # The command
                         cwd=subfolder_path,         # Set the working directory
                         check=True,                 # Raise an error if the script fails
                         capture_output=True,        # Capture stdout/stderr
