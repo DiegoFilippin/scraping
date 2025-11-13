@@ -14,14 +14,11 @@ from selenium.common.exceptions import TimeoutException, NoSuchElementException
 BASE_URL = "https://grupobomjesus.com/informe-de-falecimento/page/{}/"
 CSV_FILENAME = "falecimentos.csv"
 MAX_PAGES = 200
-STOP_THRESHOLD = 20  # Stop if we see this many duplicates in a row
+STOP_THRESHOLD = 20 
 
 # --- Setup CSV and Memory ---
-# We load existing data to check for duplicates
 if os.path.exists(CSV_FILENAME):
     df_existing = pd.read_csv(CSV_FILENAME)
-    # Create a set of unique identifiers (Name + DOB + DOD) to check against fast
-    # We convert to string to ensure comparison works strictly
     existing_signatures = set(
         df_existing['Name'].astype(str) + "_" + 
         df_existing['Date of Birth'].astype(str) + "_" + 
@@ -30,17 +27,15 @@ if os.path.exists(CSV_FILENAME):
 else:
     df_existing = pd.DataFrame(columns=['Name', 'Date of Birth', 'Date of Death'])
     existing_signatures = set()
-    # Create file with headers if it doesn't exist
     df_existing.to_csv(CSV_FILENAME, index=False)
 
 # --- Regex Patterns ---
-# Looks for date format DD/MM/YYYY after the specific symbols
 dob_pattern = re.compile(r'✰\s*(\d{2}/\d{2}/\d{4})')
 dod_pattern = re.compile(r'✞\s*(\d{2}/\d{2}/\d{4})')
 
 # --- Initialize Driver ---
 options = webdriver.ChromeOptions()
-# options.add_argument("--headless") # Uncomment to run without opening the browser window
+# options.add_argument("--headless") 
 driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=options)
 
 consecutive_duplicate_count = 0
@@ -48,95 +43,98 @@ new_records = []
 
 try:
     for page_num in range(1, MAX_PAGES + 1):
+        # Safety stop check
         if consecutive_duplicate_count >= STOP_THRESHOLD:
             print(f"Reached {STOP_THRESHOLD} consecutive duplicates. Stopping process.")
             break
 
-        # Construct URL (Page 1 is usually just the base URL, but /page/1/ often works too)
         url = BASE_URL.format(page_num)
-        print(f"Scraping Page {page_num}...")
+        print(f"--- Scraping Page {page_num} ---")
         driver.get(url)
 
-        # --- Handle Popup (Only likely on first page load) ---
+        # --- Handle Popup (First page only) ---
         if page_num == 1:
             try:
-                # Wait up to 5 seconds for the popup close button
                 close_btn = WebDriverWait(driver, 5).until(
                     EC.element_to_be_clickable((By.CSS_SELECTOR, "button.pum-close.popmake-close"))
                 )
                 close_btn.click()
                 print("Popup closed.")
-                time.sleep(1) # Brief pause for animation
+                time.sleep(1)
             except TimeoutException:
-                print("No popup appeared or verified.")
+                print("No popup appeared.")
 
         # --- Find Items ---
-        # Find all the grid items containing the info
         items = driver.find_elements(By.CSS_SELECTOR, "div.gyan-post-grid-item")
 
         if not items:
             print("No items found on this page. Ending.")
             break
 
-        page_has_new_data = False
+        items_processed_on_page = 0
 
         for item in items:
             try:
-                # 1. Extract Name
-                try:
-                    name_element = item.find_element(By.CSS_SELECTOR, "div.gyan-post-title h2 a")
-                    raw_name = name_element.text
-                    # Clean whitespace (remove the trailing tabs/spaces mentioned in prompt)
-                    clean_name = " ".join(raw_name.split())
-                except NoSuchElementException:
-                    clean_name = "Unknown"
-
-                # 2. Extract Dates (DOB and DOD)
+                # --- CRITICAL FIX: Filter out Blog Posts ---
+                # We first check if the excerpt exists and contains the death symbols.
+                # If not, it's a News/Blog post, so we skip it immediately.
                 try:
                     excerpt_element = item.find_element(By.CSS_SELECTOR, "div.gyan-post-list-excerpt")
                     excerpt_text = excerpt_element.text
-                    
-                    # Regex Search
-                    dob_match = dob_pattern.search(excerpt_text)
-                    dod_match = dod_pattern.search(excerpt_text)
-
-                    dob = dob_match.group(1) if dob_match else "N/A"
-                    dod = dod_match.group(1) if dod_match else "N/A"
                 except NoSuchElementException:
-                    dob = "N/A"
-                    dod = "N/A"
+                    continue # If there is no excerpt, skip entirely
 
-                # 3. Logic Check
+                # If the text doesn't have the star OR the cross, it's not a death notice.
+                if '✰' not in excerpt_text and '✞' not in excerpt_text:
+                    continue 
+
+                # --- 1. Extract Dates ---
+                dob_match = dob_pattern.search(excerpt_text)
+                dod_match = dod_pattern.search(excerpt_text)
+                dob = dob_match.group(1) if dob_match else "N/A"
+                dod = dod_match.group(1) if dod_match else "N/A"
+
+                # --- 2. Extract Name ---
+                try:
+                    name_element = item.find_element(By.CSS_SELECTOR, "div.gyan-post-title h2 a")
+                    raw_name = name_element.text
+                    clean_name = " ".join(raw_name.split()) # Remove extra spaces
+                except NoSuchElementException:
+                    clean_name = "Unknown"
+
+                # --- 3. Logic Check ---
                 signature = f"{clean_name}_{dob}_{dod}"
 
                 if signature in existing_signatures:
                     consecutive_duplicate_count += 1
-                    print(f"Duplicate found: {clean_name} ({consecutive_duplicate_count}/{STOP_THRESHOLD})")
+                    # Only print occasional duplicates to reduce clutter
+                    if consecutive_duplicate_count % 5 == 0:
+                        print(f"Duplicate found: {clean_name} ({consecutive_duplicate_count}/{STOP_THRESHOLD})")
                     
                     if consecutive_duplicate_count >= STOP_THRESHOLD:
-                        break # Break item loop, which triggers main loop break
+                        break 
                 else:
-                    # It's new!
-                    print(f"New Record: {clean_name} | {dob} - {dod}")
+                    print(f"Found: {clean_name} | {dob} - {dod}")
                     new_records.append({
                         'Name': clean_name, 
                         'Date of Birth': dob, 
                         'Date of Death': dod
                     })
-                    existing_signatures.add(signature) # Add to memory so we don't add it twice in this run
-                    consecutive_duplicate_count = 0 # Reset counter because we found a new one
-                    page_has_new_data = True
+                    existing_signatures.add(signature)
+                    consecutive_duplicate_count = 0 # Reset counter
+                    items_processed_on_page += 1
 
             except Exception as e:
                 print(f"Error parsing item: {e}")
                 continue
         
-        # Save progress after every page (Safety measure)
+        print(f"Finished Page {page_num}. Added {items_processed_on_page} new records.")
+
+        # Save progress after every page
         if new_records:
             df_new = pd.DataFrame(new_records)
-            # Append to CSV without writing header
             df_new.to_csv(CSV_FILENAME, mode='a', header=False, index=False)
-            new_records = [] # Clear memory buffer
+            new_records = [] 
 
 finally:
     driver.quit()
