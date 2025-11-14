@@ -1,127 +1,148 @@
 import pandas as pd
-from pathlib import Path
+import time
+import sys
 
-# --- 1. Configuration ---
-# Set the path to your main parent folder
-parent_folder_path = Path('/home/paya/Desktop/DEV SYNSOFT/Ready for everyday development')
+# --- Configuration ---
+INPUT_CSV_FILE = '/Users/felipequadros/DEV-SYNSOFT/combined_all.csv' # CHANGE THIS to your file name
+OUTPUT_CSV_FILE = 'cleaned_obituaries.csv'
 
-# Set the name for your final combined AND cleaned file
-output_file_name = 'combined_and_cleaned.csv'
-
-# --- 2. Define Column Groups ---
-# List of columns to merge for each category
-column_groups = {
-    'Name': [
-        'FALECIDO', 'name', 'Nome', 'Name', 'falecido', 'nome', 
-        'OS_FALECIDO'
-    ],
-    'Nickname': [
-        'APELIDO'
-    ],
-    'Date_of_Death': [
-        'data_do_falecimento', 'Data do Falecimento', 'date_of_death', 
-        'data_de_falecimento', 'Date of Death', 'date of death', 
-        'OS_DTFALEC', 'DATA', 'Date', 'date', 
-        'data', 'Falecimento'
-    ],
-    'Age': [
-        'IDADE', 'idade', 'Idade', 'age', 'Age', 'OS_IDADE'
-    ],
-    'Date_of_Birth': [
-        'date_of_birth', 'date of birth', 'Date of Birth'
-    ],
-    'Filiation': [
-        'Filiacao', 'Filiação', 'filiacao'
-    ],
-    'Name_of_Father': [
-        'Nome do Pai', 'nome_pai'
-    ],
-    'Name_of_Mother': [
-        'Nome da Mãe', 'nome_mae'
-    ],
-    'Spouse': [
-        'Conjuge', 'conjuge'
-    ],
-    'Location': [
-        'Local do Falecimento', 'place_of_death', 'City', 
-        'LOCSEP_DESCRICAO', 'LOCVEL_DESCRICAO', 'LOCALCORPO_DESC'
-    ],
-    'Burial_DT': [
-        'OS_DTSEPULTA', 'OS_HORASEPULTA', 'OS_HORAOBITO'
-    ],
-    'Date_Added': [
-        'ADICIONADO', 'ADICIONADO_DT'
-    ]
-}
-
-# --- 3. Read and Combine All CSVs ---
-
-print("Finding CSV files...")
-csv_files = list(parent_folder_path.rglob('*.csv'))
-
-if not csv_files:
-    print(f"No CSV files were found in '{parent_folder_path}'.")
-else:
-    print(f"Found {len(csv_files)} CSV files. Reading and combining...")
+# This is the mapping from the previous step
+SCHEMA_MAP = {
+    # Deceased Person's Info
+    'deceased_name': ['Name', 'name', 'nome', 'Nome', 'OS_FALECIDO', 'FALECIDO', 'falecido', 'OS_FALECIDO '],
+    'date_of_death': ['Date_of_Death', 'death_date', 'data_falecimento', 'Data do Falecimento', 'OS_DTFALEC', 'Date of Death', 'date_of_death', 'Falecimento', 'date of death', 'Data e hora do Falecimento', 'data_de_falecimento', 'data_do_falecimento'],
+    'time_of_death': ['Time_of_Death', 'death_time', 'OS_HORAOBITO', 'Data e hora do Falecimento'],
+    'date_of_birth': ['Date_of_Birth', 'birth_date', 'Date of Birth', 'date_of_birth', 'date of birth'],
+    'age': ['Age', 'age', 'idade', 'Idade', 'OS_IDADE', 'IDADE'],
+    'gender': ['gender', 'Gender'],
+    'profession': ['Profession', 'Profissão'],
+    'place_of_death': ['Local do Falecimento', 'place_of_death'],
     
-    all_dataframes = []
-    for file in csv_files:
-        try:
-            # Read all data as 'str' to avoid type conflicts
-            df = pd.read_csv(file, dtype=str)
-            all_dataframes.append(df)
-        except Exception as e:
-            print(f"Error reading {file}: {e}")
-            
-    if not all_dataframes:
-        print("No CSV files were successfully read.")
+    # Location Info
+    'city': ['city', 'cidade', 'City', 'burial city', 'funeral city', 'local'],
+    'state_uf': ['UF', 'burial state', 'funeral state'],
+    
+    # Family Contacts (for the CRM)
+    'contact_spouse': ['Spouse', 'Cônjuge', 'Conjuge', 'conjuge', 'marital_status_info'],
+    'contact_parents': ['Pais', 'Filiacao', 'Filiação', 'Nome do Pai', 'Nome da Mãe', 'nome_mae', 'nome_pai', 'filiacao'],
+    'contact_children': ['Children', 'Filhos', 'Filhos(as)', 'filhos'],
+    'contact_inlaws': ['Genros_Noras', 'Genros', 'Noras'],
+    'contact_grandchildren': ['Grandchildren', 'Netos', 'Netos(as)'],
+    'contact_great_grandchildren': ['Great_Grandchildren', 'Bisnetos', 'Bisnetos(as)'],
+    'contact_siblings': ['Irmãos'],
+    'contact_other_family': ['Outros_Familiares'],
+    'contact_generic_family': ['deixa'],
+    
+    # Other Details
+    'burial_details': ['data_cerimonia', 'data_sepultamento', 'OS_DTSEPULTA', 'OS_HORASEPULTA', 'LOCSEP_DESCRICAO', 'LOCVEL_DESCRICAO', 'LOCALCORPO_DESC', 'burial end date', 'burial location', 'burial start date', 'cortege start date', 'cremation', 'funeral end date', 'funeral location', 'funeral start date'],
+    'other_info': ['Other_Info', 'Other_Details', 'OS_HISTORICO', 'Causa Mortis', 'Outras Informações'],
+    'source_link': ['Link', 'link', 'source_url', 'Available_URL'],
+    
+    # <-- CHANGED: 'scrape_date' is removed. It's now used as a fallback for 'date_of_death'.
+}
+# --- End of Configuration ---
+
+
+def clean_dataframe(df):
+    """
+    Consolidates a DataFrame based on the SCHEMA_MAP.
+    It picks the first non-null value from the list of mapped columns.
+    """
+    print("Creating new clean DataFrame...")
+    # Create a new, empty DataFrame with our clean column names
+    clean_df = pd.DataFrame(columns=SCHEMA_MAP.keys())
+    
+    # Get a list of columns that *actually exist* in the loaded CSV
+    existing_columns = set(df.columns)
+    
+    for target_col, source_cols in SCHEMA_MAP.items():
+        # Find which of the source_cols for this target_col actually exist
+        cols_to_use = [col for col in source_cols if col in existing_columns]
+        
+        if not cols_to_use:
+            print(f"  > Warning: No source columns found for '{target_col}'. It will be empty.")
+            continue
+        
+        # This is the consolidation magic:
+        clean_df[target_col] = df[cols_to_use].bfill(axis=1).iloc[:, 0]
+
+    # --- START: SPECIAL HANDLING FOR DATE_OF_DEATH --- # <-- CHANGED SECTION
+    print("Applying fallback logic for 'date_of_death'...")
+    
+    # Define the fallback columns (what was 'scrape_date')
+    fallback_date_cols = ['date', 'DATA', 'data', 'Date', 'ADICIONADO_DT']
+    
+    # Find which fallback columns exist in the original CSV
+    fallback_cols_to_use = [col for col in fallback_date_cols if col in existing_columns]
+    
+    if fallback_cols_to_use:
+        # Consolidate the fallback columns into a temporary Series
+        fallback_dates = df[fallback_cols_to_use].bfill(axis=1).iloc[:, 0]
+        
+        # Use .fillna() to apply the fallback dates ONLY where 'date_of_death' is still NaN
+        clean_df['date_of_death'] = clean_df['date_of_death'].fillna(fallback_dates)
+        print("  > Fallback logic applied.")
     else:
-        # Combine all dataframes, keeping all columns
-        combined_df = pd.concat(all_dataframes, join='outer', ignore_index=True)
-        print("All files combined. Starting normalization...")
-
-        # --- 4. Normalize and Coalesce Columns ---
-        
-        # Create a new, clean dataframe to store results
-        cleaned_df = pd.DataFrame()
-        
-        # Keep track of columns we've already processed
-        processed_cols = set()
-
-        for new_col, old_cols in column_groups.items():
-            # Find which of the old_cols actually exist in our combined_df
-            existing_cols = [col for col in old_cols if col in combined_df.columns]
+        print("  > Warning: No fallback date columns found. Skipping fallback.")
+    # --- END OF SPECIAL HANDLING ---
             
-            if existing_cols:
-                # Get the data from these columns
-                subset_df = combined_df[existing_cols]
-                
-                # 'bfill' (back-fill) along the column axis (axis=1)
-                # This fills NaN values with the next valid value in the row
-                # .iloc[:, 0] then selects the first column, which now has the
-                # first available non-null value from the group.
-                cleaned_df[new_col] = subset_df.bfill(axis=1).iloc[:, 0]
-                
-                # Add these columns to our processed set
-                processed_cols.update(existing_cols)
-            else:
-                print(f"  - No columns found for group: {new_col}")
+    return clean_df
 
-        # --- 5. Keep All Remaining Unique Columns ---
-        
-        # Find all columns that were NOT part of any group
-        all_original_cols = set(combined_df.columns)
-        remaining_cols = list(all_original_cols - processed_cols)
-        
-        # Add these remaining columns to our clean dataframe
-        cleaned_df[remaining_cols] = combined_df[remaining_cols]
-        
-        # --- 6. Save the Final Clean File ---
-        
-        output_path = parent_folder_path / output_file_name
-        
-        # Save the new clean DataFrame to a single CSV
-        cleaned_df.to_csv(output_path, index=False)
-        
-        print("\n--- Success! ---")
-        print(f"Cleaned and combined file saved to: '{output_path}'")
+
+# --- Main Script (No changes below this line) ---
+start_time = time.time()
+print(f"Loading '{INPUT_CSV_FILE}'...")
+
+try:
+    # Use 'low_memory=False' to help with large files and mixed types
+    df = pd.read_csv(INPUT_CSV_FILE, low_memory=False)
+except FileNotFoundError:
+    print(f"ERROR: File not found: '{INPUT_CSV_FILE}'. Please check the file name.")
+    sys.exit()
+except Exception as e:
+    print(f"An error occurred while loading the CSV: {e}")
+    sys.exit()
+
+print(f"Loaded {len(df)} rows and {len(df.columns)} columns.")
+print("---")
+
+# Step 1: Remove EXACT duplicate rows
+print("Step 1: Removing exact duplicate rows...")
+initial_rows = len(df)
+df.drop_duplicates(inplace=True)
+rows_removed = initial_rows - len(df)
+print(f"Removed {rows_removed} exact duplicate rows. {len(df)} rows remaining.")
+print("---")
+
+# Step 2: Consolidate messy columns into the clean schema
+print("Step 2: Consolidating columns based on schema map...")
+df_clean = clean_dataframe(df)
+print("Column consolidation complete.")
+print("---")
+
+# Step 3: (Recommended) Remove *logical* duplicates
+print("Step 3: Removing logical duplicates (based on name and date of death)...")
+key_cols = ['deceased_name', 'date_of_death']
+initial_rows = len(df_clean)
+
+# Drop rows where BOTH name and date_of_death are missing
+df_clean.dropna(subset=key_cols, how='all', inplace=True)
+rows_removed = initial_rows - len(df_clean)
+if rows_removed > 0:
+    print(f"Removed {rows_removed} rows with no name or date of death.")
+
+# Drop rows that are duplicates based on our key columns
+initial_rows = len(df_clean)
+df_clean.drop_duplicates(subset=key_cols, keep='first', inplace=True)
+rows_removed = initial_rows - len(df_clean)
+print(f"Removed {rows_removed} logical duplicate rows. {len(df)} rows remaining.")
+print("---")
+
+# Step 4: Save the final clean file
+print(f"Step 4: Saving clean data to '{OUTPUT_CSV_FILE}'...")
+df_clean.to_csv(OUTPUT_CSV_FILE, index=False, encoding='utf-8-sig')
+
+end_time = time.time()
+print("\n--- DONE! ---")
+print(f"Successfully cleaned and saved {len(df_clean)} rows.")
+print(f"Total time taken: {end_time - start_time:.2f} seconds.")
