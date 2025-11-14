@@ -25,7 +25,7 @@ from webdriver_manager.chrome import ChromeDriverManager
 # --- Configuration ---
 OBITUARIES_PAGE_URL = "https://planosantacatarina.com.br/novosite/obituarios"
 URL_PREFIX = 'https://planosantacatarina.com.br/'
-PROCESSED_CSV = 'obituaries_processed_full.csv'
+PROCESSED_CSV = 'obituaries.csv'
 
 # Stop condition: Stop processing after finding this many
 # consecutive obituaries that are *already* in the CSV.

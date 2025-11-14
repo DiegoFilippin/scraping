@@ -16,7 +16,7 @@ current_month = now.month
 base_url = "https://chevrakadisha.org.br/preserve/historico-de-obitos/"
 
 # The main CSV file
-output_filename = "obitos_chevra_kadisha.csv"
+output_filename = "obituaries.csv"
 
 # Set a User-Agent header to mimic a browser
 headers = {

@@ -5,7 +5,7 @@ from datetime import datetime
 import time
 import os # To check if the file exists
 
-OUTPUT_FILENAME = 'all_obituaries.csv'
+OUTPUT_FILENAME = 'obituaries.csv'
 
 def calculate_age(dob_str, dod_str):
     """Calculates age in years given date of birth and date of death strings."""
