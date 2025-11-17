@@ -51,7 +51,7 @@ def scrape_obituaries():
     base_url = "https://crematoriovaledosol.com.br/obituario.php?p="
     
     # Output CSV file name
-    csv_filename = "obituario.csv"
+    csv_filename = "obituaries.csv"
     
     # Get names that are already in our CSV
     existing_names = get_existing_names(csv_filename)

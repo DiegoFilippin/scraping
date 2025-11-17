@@ -4,7 +4,7 @@ import time
 import os
 
 # --- Configuration ---
-OUTPUT_FILENAME = "all_data_structured.csv"
+OUTPUT_FILENAME = "obituaries.csv"
 BASE_URL = "https://www2.voltaredonda.rj.gov.br/smsp/mod/funeraria/mod/public/server_processing.php"
 PAGE_SIZE = 500  # How many records to fetch per request. 500 is a safe number.
 STOP_THRESHOLD = 20 # Stop after finding this many consecutive old records

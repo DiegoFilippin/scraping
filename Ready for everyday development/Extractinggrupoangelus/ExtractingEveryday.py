@@ -13,7 +13,7 @@ from webdriver_manager.chrome import ChromeDriverManager
 
 # --- Configuration ---
 INPUT_CSV = "available_pages.csv"
-OUTPUT_CSV = "scraped_data.csv"
+OUTPUT_CSV = "obituaries.csv"
 CSV_HEADERS = ['name', 'date_of_birth', 'date_of_death', 'source_url']
 URL_COLUMN_NAME = "Available_URL" # Column in available_pages.csv
 

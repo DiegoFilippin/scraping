@@ -36,7 +36,7 @@ def scrape_obituaries():
     consecutive_existing_count = 0 
     stop_scraping = False
     
-    filename = 'obituario_saojudastadeu.csv'
+    filename = 'obituaries.csv'
     seen = set()
     file_exists = os.path.exists(filename)
     

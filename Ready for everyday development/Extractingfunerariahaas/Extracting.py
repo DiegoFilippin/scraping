@@ -42,7 +42,7 @@ def scrape_obituaries():
             while running:
                 # Parameters for the GET request
                 params = {
-                    'cidade': '4202404', # Code for Blumenau
+                    'cidade': '', # Code for Blumenau
                     'dia': '',
                     'mes': '',
                     'ano': '',

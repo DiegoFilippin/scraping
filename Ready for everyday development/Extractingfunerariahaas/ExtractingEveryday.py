@@ -13,7 +13,7 @@ BASE_URL = "https://www.funerariahaas.com.br/obituario-dados"
 REFERER_URL = "https://www.funerariahaas.com.br/obituario/falecimentos/todos/"
 
 LIMIT = 50
-CSV_FILE = "haas_obituaries.csv"
+CSV_FILE = "obituaries.csv"
 MAX_CONSECUTIVE_DUPLICATES = 20 # Stop after finding this many old entries in a row
 
 # Headers to make the request look like it's from a browser

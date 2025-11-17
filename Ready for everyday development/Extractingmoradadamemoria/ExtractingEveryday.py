@@ -33,7 +33,7 @@ CSV_HEADERS = [
 ]
 
 # The name of your data file
-OUTPUT_FILENAME = "morada_da_memoria_data.csv"
+OUTPUT_FILENAME = "obituaries.csv"
 
 # --- End Configuration ---
 

@@ -12,7 +12,7 @@ from bs4 import BeautifulSoup
 
 # --- Configuration ---
 URL = "https://www.novafuneraria.com.br/falecimentos/"
-OUTPUT_FILE = 'falecimentos.csv'
+OUTPUT_FILE = 'obituaries.csv'
 COLUMNS = ['gender', 'name', 'death_date', 'death_time', 'city', 'age', 'marital_status_info', 'deixa', 'birth_date']
 
 # --- Setup Logging ---

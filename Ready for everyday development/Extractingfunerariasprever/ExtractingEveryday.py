@@ -13,7 +13,7 @@ from selenium.common.exceptions import StaleElementReferenceException, TimeoutEx
 
 # --- Configuration ---
 MAIN_PAGE_URL = "https://falecimentos.funerariasprever.com.br/"
-OUTPUT_FILENAME = "falecimentos.csv"  # Output file will be a CSV
+OUTPUT_FILENAME = "obituaries.csv"  # Output file will be a CSV
 # ---------------------
 
 def setup_driver():

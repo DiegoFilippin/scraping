@@ -5,7 +5,7 @@ import time
 import os # We'll use this to check if the file exists, though pandas can do it
 
 # --- MODIFICATION: Define constants ---
-CSV_FILE = "obituarios_jardimdemesquita.csv"
+CSV_FILE = "obituaries.csv"
 STOP_THRESHOLD = 20 # Stop after finding this many existing names
 # ----------------------------------------
 

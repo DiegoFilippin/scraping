@@ -10,7 +10,7 @@ import os
 print(f"--- Starting Scraper ---")
 
 # --- Global File Definitions ---
-MASTER_CSV_FILENAME = 'obituarios_completos.csv'
+MASTER_CSV_FILENAME = 'obituaries.csv'
 CSV_HEADERS = ['Nome', 'Idade', 'Conjuge', 'Filiacao', 'Data do Falecimento']
 
 # Set a User-Agent header to mimic a browser

@@ -24,7 +24,7 @@ from webdriver_manager.chrome import ChromeDriverManager
 
 # --- Configuration ---
 OBITUARIES_PAGE_URL = "https://www.urbam.com.br/velorios"
-PROCESSED_CSV = 'urbam_obituaries.csv'
+PROCESSED_CSV = 'obituaries.csv'
 
 # Stop scraping after this many *consecutive* existing rows are found
 CONSECUTIVE_DUPLICATE_STOP = 20

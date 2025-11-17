@@ -163,7 +163,7 @@ if __name__ == "__main__":
     
     # --- 1. Configuration (MODIFIED) ---
     PAGE_1_URL = "https://www.ubirataonline.com.br/?s=obitu"
-    MASTER_CSV_FILE = 'obituarios_ubirata.csv' # Master file
+    MASTER_CSV_FILE = 'obituaries.csv' # Master file
     STOP_AFTER_CONSECUTIVE_DUPLICATES = 20 # New variable
     
     new_entries_to_add = []

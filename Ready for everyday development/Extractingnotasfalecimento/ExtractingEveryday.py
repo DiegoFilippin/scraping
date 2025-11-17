@@ -35,7 +35,7 @@ def scrape_obituaries_fixed():
     """
     
     url = "https://notasfalecimento.sjp.pr.gov.br/servicos/notasfalecimento/nota_falecimento.php"
-    output_csv = "falecimentos.csv"
+    output_csv = "obituaries.csv"
     
     # <<< MODIFIED >>> Set your stop condition
     STOP_THRESHOLD = 20

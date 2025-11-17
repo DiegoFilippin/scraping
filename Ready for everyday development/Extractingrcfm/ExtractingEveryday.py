@@ -5,7 +5,7 @@ import os
 
 def scrape_obituaries():
     url = "https://rc.fm.br/web/page_obituarios/?url=page_obituarios/&pg=1"
-    csv_file = "obituarios.csv"
+    csv_file = "obituaries"
     
     # 1. Request the page
     headers = {

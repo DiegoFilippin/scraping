@@ -18,7 +18,7 @@ def scrape_with_selenium():
     """
     
     url = "https://funerariaangelosoeste.com.br/obituarios/"
-    csv_filename = "obituarios_selenium.csv"
+    csv_filename = "obituaries.csv"
     
     # --- Setup Selenium ---
     print("Setting up Selenium WebDriver...")

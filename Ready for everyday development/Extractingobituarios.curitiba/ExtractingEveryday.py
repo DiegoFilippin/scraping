@@ -5,7 +5,7 @@ import os
 
 # --- Configuration ---
 URL = "https://obituarios.curitiba.pr.gov.br/publico/falecimentos.aspx"
-CSV_FILE = "obituarios_curitiba.csv"
+CSV_FILE = "obituaries.csv"
 # Define the columns we want to save
 HEADERS = ['Nome', 'Data do Falecimento', 'Idade', 'Nome do Pai', 'Nome da Mãe']
 # --- End Configuration ---

@@ -151,5 +151,5 @@ def scrape_and_update_all(url, output_file):
 # --- Main execution ---
 if __name__ == "__main__":
     TARGET_URL = 'https://obituarioriomafra.com.br/TODOS-OBITOS'
-    OUTPUT_CSV_FILE = 'obituarios.csv'
+    OUTPUT_CSV_FILE = 'obituaries.csv'
     scrape_and_update_all(TARGET_URL, OUTPUT_CSV_FILE)

@@ -11,7 +11,7 @@ import os # To check if the CSV file exists
 # This reduces the total number of requests needed.
 ITEMS_PER_PAGE = 36
 BASE_URL = f"https://joaodecampos.com.br/necrologia?perpage={ITEMS_PER_PAGE}&order=1"
-CSV_FILENAME = 'necrologia_completo.csv'
+CSV_FILENAME = 'obituaries.csv'
 STOP_THRESHOLD = 20 # Stop after 20 consecutive matches
 # ---------------------
 

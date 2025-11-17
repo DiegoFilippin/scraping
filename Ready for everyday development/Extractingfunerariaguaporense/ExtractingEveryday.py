@@ -53,7 +53,7 @@ try:
     df_final = df_final[cols_to_order]
 
     # 6. Save
-    output_filename = "funeraria_data_clean.csv"
+    output_filename = "obituaries.csv"
     df_final.to_csv(output_filename, index=False, encoding='utf-8-sig')
     
     print(f"Success! Saved {len(df_final)} rows to {output_filename}")

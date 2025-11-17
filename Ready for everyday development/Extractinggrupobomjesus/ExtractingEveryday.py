@@ -12,7 +12,7 @@ from selenium.common.exceptions import TimeoutException, NoSuchElementException
 
 # --- Configuration ---
 BASE_URL = "https://grupobomjesus.com/informe-de-falecimento/page/{}/"
-CSV_FILENAME = "falecimentos.csv"
+CSV_FILENAME = "obituaries.csv"
 MAX_PAGES = 200
 STOP_THRESHOLD = 20 
 

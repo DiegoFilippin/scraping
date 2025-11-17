@@ -11,7 +11,7 @@ from webdriver_manager.chrome import ChromeDriverManager
 from selenium.common.exceptions import TimeoutException, NoSuchElementException
 
 # --- CONFIGURATION ---
-CSV_FILENAME = 'falecimentos_data.csv'
+CSV_FILENAME = 'obituaries.csv'
 URL = "https://funerariamadreteresa.com.br/falecimentos"
 
 def load_existing_data():

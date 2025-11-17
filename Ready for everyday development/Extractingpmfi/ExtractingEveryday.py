@@ -42,7 +42,7 @@ def scrape_obituarios():
     and appends only new records.
     """
     url = "https://www3.pmfi.pr.gov.br/PSIPortal/SircofWeb/Formularios/wfrmSircObituario_Site.aspx"
-    output_filename = 'obituarios_pmfi.csv'
+    output_filename = 'obituaries.csv'
     
     # Define columns to ensure consistent order
     columns = [
