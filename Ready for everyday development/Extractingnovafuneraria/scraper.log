@@ -7,3 +7,12 @@
 2025-11-14 09:24:41,818 - INFO - Successfully saved 814 total unique records to falecimentos.csv.
 2025-11-14 09:24:41,818 - INFO - Added 1 new unique records.
 2025-11-14 09:24:41,818 - INFO - Removed 846 duplicate records.
+2025-11-17 11:36:19,059 - INFO - Loaded 814 existing unique records from falecimentos.csv.
+2025-11-17 11:36:19,059 - INFO - Navigating to https://www.novafuneraria.com.br/falecimentos/
+2025-11-17 11:36:24,724 - INFO - Clicked 'Aceitar' cookie button.
+2025-11-17 11:36:26,983 - INFO - Found 4 content areas, totaling 5339 <p> tags.
+2025-11-17 11:36:27,065 - INFO - WebDriver closed.
+2025-11-17 11:36:27,065 - INFO - Found 853 new potential records.
+2025-11-17 11:36:27,072 - INFO - Successfully saved 820 total unique records to falecimentos.csv.
+2025-11-17 11:36:27,072 - INFO - Added 6 new unique records.
+2025-11-17 11:36:27,072 - INFO - Removed 847 duplicate records.
