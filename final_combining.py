@@ -1,6 +1,7 @@
 import pandas as pd
 import time
 import sys
+import numpy as np # <-- CHANGED: Added numpy for np.nan
 
 # --- Configuration ---
 INPUT_CSV_FILE = '/Users/felipequadros/DEV-SYNSOFT/combined_all.csv' # CHANGE THIS to your file name
@@ -20,7 +21,7 @@ SCHEMA_MAP = {
     
     # Location Info
     'city': ['city', 'cidade', 'City', 'burial city', 'funeral city', 'local'],
-    'state_uf': ['UF', 'burial state', 'funeral state'],
+    'state_uf': ['UF', 'burial state', 'funeral state'], # <-- This list is now just for reference, the logic is custom
     
     # Family Contacts (for the CRM)
     'contact_spouse': ['Spouse', 'Cônjuge', 'Conjuge', 'conjuge', 'marital_status_info'],
@@ -38,7 +39,7 @@ SCHEMA_MAP = {
     'other_info': ['Other_Info', 'Other_Details', 'OS_HISTORICO', 'Causa Mortis', 'Outras Informações'],
     'source_link': ['Link', 'link', 'source_url', 'Available_URL'],
     
-    # <-- CHANGED: 'scrape_date' is removed. It's now used as a fallback for 'date_of_death'.
+    # <-- 'scrape_date' is removed. It's now used as a fallback for 'date_of_death'.
 }
 # --- End of Configuration ---
 
@@ -63,10 +64,41 @@ def clean_dataframe(df):
             print(f"  > Warning: No source columns found for '{target_col}'. It will be empty.")
             continue
         
-        # This is the consolidation magic:
-        clean_df[target_col] = df[cols_to_use].bfill(axis=1).iloc[:, 0]
+        # --- START: SPECIAL HANDLING FOR state_uf --- # <-- CHANGED SECTION
+        if target_col == 'state_uf':
+            print("Applying custom priority logic for 'state_uf'...")
+            
+            # 1. Define your desired priority order
+            priority_list = ['burial state', 'funeral state', 'UF']
+            
+            # 2. Find which of these exist, IN PRIORITY ORDER
+            priority_cols_to_use = [col for col in priority_list if col in existing_columns]
 
-    # --- START: SPECIAL HANDLING FOR DATE_OF_DEATH --- # <-- CHANGED SECTION
+            if not priority_cols_to_use:
+                 print(f"  > Warning: No source columns found for '{target_col}'. It will be empty.")
+                 continue # Skip to the next target_col
+            
+            # 3. Create a temporary DataFrame, replacing empty/space strings with NaN
+            temp_df = df[priority_cols_to_use].copy()
+            for col in priority_cols_to_use:
+                # This regex replaces empty strings ('') or whitespace-only strings (' ') with NaN
+                temp_df[col] = temp_df[col].replace(r'^\s*$', np.nan, regex=True)
+
+            # 4. Apply the bfill logic on the priority-ordered, cleaned columns
+            # bfill(axis=1) fills NaN by looking at the column to its right.
+            # .iloc[:, 0] takes the first column.
+            # This makes the *first* column in our priority_cols_to_use list that
+            # has a valid value (not NaN, '', or ' ') the winner.
+            clean_df[target_col] = temp_df[priority_cols_to_use].bfill(axis=1).iloc[:, 0]
+            print("  > 'state_uf' logic applied.")
+        
+        # --- END: SPECIAL HANDLING FOR state_uf ---
+        
+        else:
+            # This is the original, generic consolidation magic:
+            clean_df[target_col] = df[cols_to_use].bfill(axis=1).iloc[:, 0]
+
+    # --- START: SPECIAL HANDLING FOR DATE_OF_DEATH --- #
     print("Applying fallback logic for 'date_of_death'...")
     
     # Define the fallback columns (what was 'scrape_date')
