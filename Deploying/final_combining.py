@@ -4,7 +4,7 @@ import sys
 import numpy as np # <-- CHANGED: Added numpy for np.nan
 
 # --- Configuration ---
-INPUT_CSV_FILE = '/Users/felipequadros/DEV-SYNSOFT/combined_all.csv' # CHANGE THIS to your file name
+INPUT_CSV_FILE = '/Users/felipequadros/DEV-SYNSOFT/No git/combined_all.csv' # CHANGE THIS to your file name
 OUTPUT_CSV_FILE = 'cleaned_obituaries.csv'
 
 # This is the mapping from the previous step
@@ -25,7 +25,9 @@ SCHEMA_MAP = {
     
     # Family Contacts (for the CRM)
     'contact_spouse': ['Spouse', 'Cônjuge', 'Conjuge', 'conjuge', 'marital_status_info'],
-    'contact_parents': ['Pais', 'Filiacao', 'Filiação', 'Nome do Pai', 'Nome da Mãe', 'nome_mae', 'nome_pai', 'filiacao'],
+    'contact_parents': ['Pais', 'Filiacao', 'Filiação', 'filiacao'],
+    'contact_father': ['Nome do Pai', 'nome_pai'],
+    'contact_mother': ['Nome da Mãe', 'nome_mae'],
     'contact_children': ['Children', 'Filhos', 'Filhos(as)', 'filhos'],
     'contact_inlaws': ['Genros_Noras', 'Genros', 'Noras'],
     'contact_grandchildren': ['Grandchildren', 'Netos', 'Netos(as)'],

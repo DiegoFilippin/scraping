@@ -3,10 +3,10 @@ from pathlib import Path
 
 # --- Configuration ---
 # 1. Set the path to your main parent folder
-parent_folder_path = Path('/home/paya/Desktop/DEV SYNSOFT/Ready for everyday development')
+parent_folder_path = Path('/Users/felipequadros/DEV-SYNSOFT/Ready for everyday development')
 
 # 2. Set the name for your final combined file
-output_file_name = 'combined_all.csv'
+output_file_name = '/Users/felipequadros/DEV-SYNSOFT/No git/combined_all.csv'
 # ---------------------
 
 # Find all CSV files recursively in the parent folder
