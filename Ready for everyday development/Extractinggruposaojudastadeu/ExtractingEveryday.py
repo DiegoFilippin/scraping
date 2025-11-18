@@ -55,7 +55,8 @@ def scrape_obituaries():
                     if row: 
                         # CRITICAL: Strip whitespace from CSV data to ensure matches
                         cleaned_row = tuple(cell.strip() for cell in row)
-                        seen.add(cleaned_row)
+                        # Add only the first 4 columns to the set to match the comparison logic
+                        seen.add(cleaned_row[:4])
                         
                         # Print the first 3 rows loaded so you can see the format
                         if i < 3:
