@@ -24,7 +24,7 @@ Muçum,18-10-2025,17-10-2022,18-10-2025,RS,87,Theresinha Nilsa Dall Orsoletta Te
 Hospital Manoel Francisco Guerreiro - Guaporé,21/10/2025,20/10/2025,21/10/2025,RS,76,Maria Gentil de Morais
 Hospital Manoela Francisco Guerreiro - Guaporé,19/10/2025,18/10/2025,19/10/2025,RS,88,Maria Redante
 Via Pública - Putinga,18/10/2025,17/10/2025,18/10/2025,Rs,61,Odacir Vitório Gomes (Risadinha)
-Rosário do Sul,16-10-2025,15-10-2025,16-10-2025,,64,Ofélia Rosangela Cavalleri
+Rosário do Sul,16-10-2025,15-10-2025,16-10-2025,RS,64,Ofélia Rosangela Cavalleri
 Hospital Manoel Francisco Guerreiro - Guaporé,14/10/2025,14/10/2025,14/10/2025,RS,74,Luiz Carlos Grasi
 Domicílio - Guaporé,14/10/2025,13/10/2025,14/10/2025,RS,38,Marcela Renata Willers
 DML / Caxias do Sul,14/10/2025,13/10/2025,14/10/2025,RS,80,Nelson Castoldi
@@ -330,7 +330,7 @@ Veranópolis,-,02/05/2024,02/05/2024,RS,81,Jole Gema Robetti Socoloski
 Hospital de Guaporé,02-05-2024,02-05-2024,02-05-2024,RS,46,Márcia de Oliveira Canabarro
 Hospital de Guaporé - Guaporé,27/04/2024,27/04/2024,27/04/2024,RS,68,Antonio Mileski
 Hospital São Vicente de Paulo - Passo Fundo,26/04/2024,25/04/2024,26/04/2024,RS,68,Domingos de Oliveira
-Hospital de Guaporé - Guaporé,25/04/2024,24/04/2024,25/04/2024,,71,João Borges
+Hospital de Guaporé - Guaporé,25/04/2024,24/04/2024,25/04/2024,RS,71,João Borges
 Hospital Tachini - Bento Gonçalves,24-04-2024,24-04-2024,24-04-2024,RS,78,Iraci Casonatto Vian
 Hospital Pompéia - Caxias do Sul,20/04/2024,19/04/2024,20/04/2024,RS,70,Terezinha Pierozan Magoga
 Hospital São Roque de Dois Lajeados,19-04-2024,19-04-2024,19-04-2024,RS,97,Irineu Faggion Filho
@@ -832,10 +832,10 @@ Hospital São Roque - Dois Lajeados,21-01-2022,20-01-2022,21-01-2022,RS,63,Elian
 Hospital de Guaporé,17-01-2022,17-01-2022,17-01-2022,RS,61,Neusa de Fátima Morlin Borelli
 Hospital de Guaporé,16-01-2022,16-01-2022,16-01-2022,RS,66,Ivaldino Marcolin
 Hospital de Guaporé,13-01-2022,12-01-2022,13-01-2022,RS,80,Carolina Bielski Stanislawski
-Hospital Sao Roque,10-01-2022,10-01-2022,10-01-2022,,93,Natalina Marobin Bruschi
+Hospital Sao Roque,10-01-2022,10-01-2022,10-01-2022,RS,93,Natalina Marobin Bruschi
 Hospital de Guaporé,10-01-2022,09-01-2022,10-01-2022,RS,94,Pedro Biessek
 Guaporé,10-01-2022,09-01-2022,10-01-2022,RS,59,Juarez Busolli
-Panambi,06-01-2022,05-01-2022,06-01-2022,,46,Ricardo Alexandre Borges
+Panambi,06-01-2022,05-01-2022,06-01-2022,RS,46,Ricardo Alexandre Borges
 HOSPITAL SÃO ROQUE DOIS LAJEADOS,02-02-2022,02-01-2022,02-01-2022,RS,2,Gabriel Flores da Rosa
 Hospital de Guaporé,02-01-2022,01-01-2022,02-01-2022,RS,89,Hilda Maria Bidese Parisotto
 Hospital São Roque,01-01-2022,01-01-2022,01-01-2021,RS,72,Lourdes Maria Tremea
@@ -845,7 +845,7 @@ Hospital Pompeia Caxias do Sul,21/12/2021,20/12/2021,21/12/2021,RS,64,Edson Pire
 Hospital de Guaporé,18-12-2021,18-12-2021,18-12-2021,RS,86,Isiolete Marcuria Arar
 Hospital Tachini Bento Gonçalves,18/12/2021,17/12/2021,18/12/2021,RS,80,Valdir Masutti ( TCHAPA CARAMBA)
 em casa Guaporé,08/12/2021,07/12/2021,08/12/2021,RS,97,Luiza Mochetti ( irmã Célia)
-Hospital De Guaporé,03/12/2021,03/12/2021,03/12/2021,,70,Irineu Di Domenico
+Hospital De Guaporé,03/12/2021,03/12/2021,03/12/2021,RS,70,Irineu Di Domenico
 Hospital São Roque - Dois Lajeados,27-11-2021,27-11-2021,27-11-2021,RS,58,Ivanir Terezinha Michelon
 Hospital de Guaporé,24/11/2021,23/11/2021,24/11/2021,RS,76,Armando Campestrini
 Hospital de Guaporé,20-11-2021,19-11-2021,20-11-2021,RS,92,Annita Baratter Celso
@@ -877,7 +877,7 @@ Hospital de Guaporé,10/10/2021,09/10/2021,10/10/2021,RS,36,Luciano Taufer
 Hospital São Roque Dois Lajeados,09/10/2021,09/10/2021,09/10/2021,RS,54,Nilton Capitanio
 Hospital de Guaporé,09-10-2021,08-10-2021,09-10-2021,RS,78,Ângelo Juliati ( Nono Juliati )
 Passo Fundo,09-10-2021,08-10-2021,09-10-2021,RS,50,Alcides Luiz Di Domenico
-,08-10-2021,08-10-2021,08-10-2021,,95,Olivo Araldi
+,08-10-2021,08-10-2021,08-10-2021,RS,95,Olivo Araldi
 Hospital de Guaporé,08-10-2021,07-10-2021,08-10-2021,RS,79,Nelson Magnan
 ,06/10/2021,06/10/2021,06/10/2021,RS,95,Gema Toniollo Gehlen
 Hospital de Guaporé,05-10-2021,05-10-2021,05-10-2021,RS,79,Francisco Alves Ferreira
@@ -955,7 +955,7 @@ Hospital Tachini,23-06-2021,22-06-2021,23-06-2021,RS,55,Neusa Rosa Damo
 Hospital de Guaporé,23-06-2021,23-06-2021,23-06-2021,RS,82,Lourdes Baesso
 Hospital de Dois Lajeados,23-06-2021,23-06-2021,23-06-2021,RS,56,Geraldo Tedesco
 Guaporé,22-06-2021,21-06-2021,22-06-2021,RS,79,Darci Foppa
-Hospital de Guaporé,22-06-2021,21-06-2021,22-06-2021,,78,Lourdes Vitali Santos
+Hospital de Guaporé,22-06-2021,21-06-2021,22-06-2021,RS,78,Lourdes Vitali Santos
 Hospital de Guaporé,19-06-2021,18-06-2021,19-06-2021,RS,68,Neusa Melati Zorzi
 Residencia Guaporé,18/06/2021,17/06/2021,18/06/2021,RS,77,Flávio Miguel Bremm
 Dois Lajeados,18/06/2021,17/06/2021,18/06/2021,RS,34,Carlos Rigoni
@@ -1470,7 +1470,7 @@ Hospital de Guaporé,08-01-19,08-01-19,08-01-19,RS,94,Maria Thomazelli Vanzella
 Hospital de Guaporé,07-01-19,07-01-19,07-01-19,RS,70,Plínio Antônio Agosti
 Hospital São Roque - Dois Lajeados,06-01-19,06-01-19,06-01-19,RS,72,Francisco Marina
 Hospital Geral de Caxias do Sul,05-01-19,04-01-19,05-01-19,RS,93,Maria Pastoriza Baronio
-,04-01-19,04-01-19,04-01-19,,61,José Catos Rodrigues Telles
+,04-01-19,04-01-19,04-01-19,RS,61,José Catos Rodrigues Telles
 Guaporé,02/01/2019,01/01/2019,02/01/2019,RS,24,Eduarda Fortunato da Silva Pereira
 Hospital de Guaporé,02/01/2019,01/01/2019,02/01/2019,RS,53,Neuri Terezinha Marques de Oliveira
 Hospital de Guaporé,01/01/2019,31/12/2018,01/01/2019,RS,62,Fernando César Nervis
