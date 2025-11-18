@@ -40,7 +40,8 @@ if os.path.exists(CSV_FILENAME):
                 
             for row in reader:
                 existing_data_list.append(row)
-                existing_data_set.add(tuple(row)) # Add as tuple for fast set lookup
+                # Add only the first 4 columns to the set to match the comparison tuple
+                existing_data_set.add(tuple(row[:4]))
         print(f"Loaded {len(existing_data_list)} existing rows from '{CSV_FILENAME}'.")
     except Exception as e:
         print(f"Warning: Could not read existing CSV '{CSV_FILENAME}'. {e}. Will perform a fresh scrape (this may take a long time).")
