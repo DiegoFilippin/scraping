@@ -88,7 +88,8 @@ def scrape_obituaries():
                 reader = csv.reader(f)
                 next(reader) # Skip header
                 for row in reader:
-                    existing_rows.add(tuple(row))
+                    # Only add the first 7 columns to match the comparison tuple later
+                    existing_rows.add(tuple(row[:7]))
             print(f"Loaded {len(existing_rows)} existing unique entries.")
         except Exception as e:
             print(f"Error reading {output_filename}: {e}. Starting fresh.")
