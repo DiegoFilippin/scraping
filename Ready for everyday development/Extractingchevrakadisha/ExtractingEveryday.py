@@ -72,7 +72,7 @@ try:
         
         # If the file is new, write the header row
         if not file_exists:
-            csv_writer.writerow(["FALECIDO", "DATA", "IDADE"])
+            csv_writer.writerow(["FALECIDO", "DATA", "IDADE", "UF"])
             print("  Wrote new header row.")
         
         try:
@@ -108,7 +108,7 @@ try:
                             # --- 3. Check for duplicates ---
                             if row_tuple not in existing_rows:
                                 # This is a new record, write it!
-                                csv_writer.writerow([falecido, data, idade])
+                                csv_writer.writerow([falecido, data, idade, 'SP'])
                                 
                                 # Add it to the set so we don't add it again (if it's duplicated on the page)
                                 existing_rows.add(row_tuple)

@@ -47,7 +47,7 @@ def scrape_obituarios():
     # Define columns to ensure consistent order
     columns = [
         'name', 'age', 'Filiação', 'Profissão', 'Causa Mortis', 
-        'Falecimento', 'Local do Falecimento'
+        'Falecimento', 'Local do Falecimento', 'UF'
     ]
     
     # --- 1. Load Existing Data ---
@@ -107,6 +107,9 @@ def scrape_obituarios():
         
         local_tag = row.find('span', id=lambda x: x and x.startswith('wucSircObituario_DataList1_dtlFalecimentos_Label15_'))
         data['Local do Falecimento'] = get_text(local_tag)
+        
+        # Add state
+        data['UF'] = 'SP'
         
         # Skip if no name was found (empty row)
         if not data['name']:

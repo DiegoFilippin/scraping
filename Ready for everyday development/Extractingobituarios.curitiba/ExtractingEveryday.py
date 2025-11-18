@@ -7,7 +7,7 @@ import os
 URL = "https://obituarios.curitiba.pr.gov.br/publico/falecimentos.aspx"
 CSV_FILE = "obituaries.csv"
 # Define the columns we want to save
-HEADERS = ['Nome', 'Data do Falecimento', 'Idade', 'Nome do Pai', 'Nome da Mãe']
+HEADERS = ['Nome', 'Data do Falecimento', 'Idade', 'Nome do Pai', 'Nome da Mãe', 'UF']
 # --- End Configuration ---
 
 def get_existing_names(csv_file):
@@ -169,6 +169,7 @@ def main():
         else:
             # This is a new name. Add to list and also to our 'existing_names'
             # set so we don't add the same person twice *in this same run*.
+            person['UF'] = 'PR'  # Add state
             new_entries.append(person)
             existing_names.add(name) # Prevents duplicates from the *same scrape*
 

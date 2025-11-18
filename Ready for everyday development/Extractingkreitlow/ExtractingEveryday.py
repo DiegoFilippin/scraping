@@ -23,7 +23,8 @@ CSV_FIELDNAMES = [
     'Bisnetos(as)', # Added Bisnetos as it might be present
     'Data e hora do Falecimento',
     'Local do Falecimento',
-    'Outras Informações' # A catch-all for other details
+    'Outras Informações', # A catch-all for other details
+    'UF'
 ]
 
 # --- Helper Functions ---
@@ -158,6 +159,7 @@ def main():
             # Scrape detail page and update the record
             details = scrape_detail_page(link)
             record.update(details)
+            record['UF'] = 'SC'  # Add state
             
             all_records.append(record)
             

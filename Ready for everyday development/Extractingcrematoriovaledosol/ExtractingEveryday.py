@@ -35,7 +35,7 @@ def get_existing_names(csv_filename):
             # Create the file and write the header
             with open(csv_filename, 'w', newline='', encoding='utf-8') as csvfile:
                 writer = csv.writer(csvfile)
-                writer.writerow(["Nome", "Idade", "Falecimento"])
+                writer.writerow(["Nome", "Idade", "Falecimento", "UF"])
         except IOError as e:
             print(f"Error: Could not create file {csv_filename}. {e}")
             
@@ -144,7 +144,7 @@ def scrape_obituaries():
                             # This is a new name
                             print(f"  - Found new entry: {nome}")
                             # Add to our list of new entries
-                            new_entries.append([nome, idade, falecimento])
+                            new_entries.append([nome, idade, falecimento, 'SC'])
                             # Add to the set to avoid double-adding in this *same run*
                             existing_names.add(nome)
                         

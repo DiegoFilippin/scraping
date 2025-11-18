@@ -76,7 +76,8 @@ def scrape_obituaries():
                 'name': name,
                 'age': age,
                 'time_of_death': death_time,
-                'date_of_death': death_date
+                'date_of_death': death_date,
+                'UF': 'SC'
             })
             
         except Exception as e:

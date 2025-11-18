@@ -137,7 +137,7 @@ def scrape_obituaries():
             
             # Only write header if it's a new file
             if is_new_file:
-                writer.writerow(['data', 'nome', 'link', 'idade'])
+                writer.writerow(['data', 'nome', 'link', 'idade', 'UF'])
 
             while running:
                 # Parameters for the GET request
@@ -212,7 +212,7 @@ def scrape_obituaries():
                         age_val = get_age_from_detail_page(url_val)
                         
                         # Write the new row to the CSV
-                        writer.writerow([data_val, nome_val, url_val, age_val])
+                        writer.writerow([data_val, nome_val, url_val, age_val, 'SC'])
                         items_found_on_page += 1
                         total_new_items += 1
                         

@@ -98,7 +98,8 @@ def scrape_obituaries():
                     'name': None,
                     'date_of_birth': None,
                     'date_of_death': None,
-                    'age': None
+                    'age': None,
+                    'UF': 'RS'
                 }
                 
                 try:
@@ -163,7 +164,7 @@ def scrape_obituaries():
 
     # Write *new* data to the CSV file
     if new_obituaries:
-        headers = ['name', 'date_of_birth', 'date_of_death', 'age']
+        headers = ['name', 'date_of_birth', 'date_of_death', 'age', 'UF']
         
         print(f"Appending {len(new_obituaries)} new records to {output_filename}...")
         

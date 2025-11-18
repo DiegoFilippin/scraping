@@ -11,7 +11,7 @@ print(f"--- Starting Scraper ---")
 
 # --- Global File Definitions ---
 MASTER_CSV_FILENAME = 'obituaries.csv'
-CSV_HEADERS = ['Nome', 'Idade', 'Conjuge', 'Filiacao', 'Data do Falecimento']
+CSV_HEADERS = ['Nome', 'Idade', 'Conjuge', 'Filiacao', 'Data do Falecimento', 'UF']
 
 # Set a User-Agent header to mimic a browser
 HEADERS = {
@@ -188,6 +188,7 @@ def main():
             # Check if name is not already in our set
             if name not in existing_names:
                 # --- NEW ENTRY ---
+                entry.append('PR')  # Add state
                 new_data_to_add.append(entry)
                 existing_names.add(name) # Add to set to prevent duplicates *within this run*
                 new_entries_from_this_page += 1

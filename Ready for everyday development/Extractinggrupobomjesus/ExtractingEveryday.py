@@ -25,7 +25,7 @@ if os.path.exists(CSV_FILENAME):
         df_existing['Date of Death'].astype(str)
     )
 else:
-    df_existing = pd.DataFrame(columns=['Name', 'Date of Birth', 'Date of Death'])
+    df_existing = pd.DataFrame(columns=['Name', 'Date of Birth', 'Date of Death', 'UF'])
     existing_signatures = set()
     df_existing.to_csv(CSV_FILENAME, index=False)
 
@@ -118,7 +118,8 @@ try:
                     new_records.append({
                         'Name': clean_name, 
                         'Date of Birth': dob, 
-                        'Date of Death': dod
+                        'Date of Death': dod,
+                        'UF': 'RJ'
                     })
                     existing_signatures.add(signature)
                     consecutive_duplicate_count = 0 # Reset counter

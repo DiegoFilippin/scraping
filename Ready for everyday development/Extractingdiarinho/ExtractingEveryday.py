@@ -36,7 +36,7 @@ def scrape_obituaries(start_date, end_date, output_csv):
                 pass 
             
             for row in reader:
-                if len(row) == 2: # Ensure it's a valid row
+                if len(row) >= 2: # Ensure it's a valid row
                     scraped_data.add((row[0], row[1])) # Add (date, name) tuple
         print(f"Loaded {len(scraped_data)} existing unique entries.")
     except FileNotFoundError:
@@ -150,9 +150,9 @@ def scrape_obituaries(start_date, end_date, output_csv):
         with open(output_csv, 'w', newline='', encoding='utf-8') as f:
             writer = csv.writer(f)
             # Write the header row
-            writer.writerow(['date', 'name'])
-            # Write all unique data rows
-            writer.writerows(sorted_data)
+            writer.writerow(['date', 'name', 'UF'])
+            # Write all unique data rows with UF column
+            writer.writerows([row + ('SC',) for row in sorted_data])
             
         print("Successfully saved unique data.")
         

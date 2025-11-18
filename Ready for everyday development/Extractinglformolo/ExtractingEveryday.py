@@ -94,7 +94,7 @@ def scrape_obituaries(url, output_file):
             # --- MODIFICATION ---
             # Only write the header if the file is new
             if not file_exists:
-                writer.writerow(['name', 'date_of_birth', 'date_of_death', 'age'])
+                writer.writerow(['name', 'date_of_birth', 'date_of_death', 'age', 'UF'])
             
             # Loop through each 'pessoa' div found
             for person in people:
@@ -135,7 +135,7 @@ def scrape_obituaries(url, output_file):
                     
                     # Only write the row if it's not already in our set
                     if entry_tuple not in existing_entries:
-                        writer.writerow([name, dob, dod, age])
+                        writer.writerow([name, dob, dod, age, 'RS'])
                         existing_entries.add(entry_tuple) # Add to set to prevent duplicates from this run
                         new_entries_added += 1
 

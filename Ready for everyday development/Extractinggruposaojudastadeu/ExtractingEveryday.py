@@ -110,8 +110,8 @@ def scrape_obituaries():
                     dod = format_date(dod_text)
                     
                     # Create the row to check
-                    current_row_data = [name, link, dob, dod]
-                    row_tuple = tuple(current_row_data)
+                    current_row_data = [name, link, dob, dod, 'SC']
+                    row_tuple = tuple(current_row_data[:4])
                     
                     # --- DEBUGGING LOGIC ---
                     is_match = row_tuple in seen
@@ -152,7 +152,7 @@ def scrape_obituaries():
         with open(filename, mode, newline='', encoding='utf-8') as f:
             writer = csv.writer(f)
             if not file_exists:
-                writer.writerow(['Name', 'Link', 'Date of Birth', 'Date of Death'])
+                writer.writerow(['Name', 'Link', 'Date of Birth', 'Date of Death', 'UF'])
             writer.writerows(newly_scraped_data)
             print("Saved new records.")
     else:

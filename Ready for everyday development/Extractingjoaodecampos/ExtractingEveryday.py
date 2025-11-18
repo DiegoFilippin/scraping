@@ -33,7 +33,7 @@ if os.path.exists(CSV_FILENAME):
             reader = csv.reader(f)
             try:
                 header = next(reader) # Read and skip header
-                if header != ['name', 'place_of_death', 'date_of_death', 'age']:
+                if header != ['name', 'place_of_death', 'date_of_death', 'age', 'UF'] and header != ['name', 'place_of_death', 'date_of_death', 'age']:
                    print("Warning: CSV header is unexpected. May not match data correctly.")
             except StopIteration:
                 print("CSV file is empty.") # Will be treated as a fresh scrape
@@ -106,8 +106,8 @@ try:
                     # 4. Extract Age
                     age = item.get('idade', 'N/A')
 
-                    current_row_list = [name, place_of_death, date_of_death, age]
-                    current_row_tuple = tuple(current_row_list)
+                    current_row_list = [name, place_of_death, date_of_death, age, 'SP']
+                    current_row_tuple = tuple(current_row_list[:4])
 
                     # --- The Core Update Logic ---
                     if current_row_tuple in existing_data_set:
@@ -154,7 +154,7 @@ try:
         writer = csv.writer(f)
         
         # Write the header row
-        writer.writerow(['name', 'place_of_death', 'date_of_death', 'age'])
+        writer.writerow(['name', 'place_of_death', 'date_of_death', 'age', 'UF'])
         
         # Write all the data rows
         writer.writerows(final_data_list)

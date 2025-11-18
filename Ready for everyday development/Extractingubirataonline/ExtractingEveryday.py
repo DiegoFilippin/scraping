@@ -25,7 +25,7 @@ def load_existing_names(filename):
     If the file doesn't exist, it creates it with headers.
     """
     existing_names = set()
-    csv_headers = ['Nome', 'Idade', 'Conjuge', 'Filiacao', 'Data do Falecimento']
+    csv_headers = ['Nome', 'Idade', 'Conjuge', 'Filiacao', 'Data do Falecimento', 'UF']
 
     # If file doesn't exist, create it with headers and return empty set
     if not os.path.exists(filename):
@@ -219,6 +219,7 @@ if __name__ == "__main__":
                 # This is a new entry
                 print(f"    > NEW entry found: {name}")
                 consecutive_duplicate_count = 0 # Reset the counter
+                entry.append('PR')  # Add state
                 new_entries_to_add.append(entry)
                 # Add to set to avoid duplicates *from this same run*
                 existing_names.add(name) 

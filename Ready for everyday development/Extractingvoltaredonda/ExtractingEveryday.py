@@ -132,6 +132,7 @@ def run_scraper(existing_names_set, old_df):
     # Add record counts to the new data (will be the same for all new rows)
     df_new['recordsTotal'] = data.get('recordsTotal', 'N/A')
     df_new['recordsFiltered'] = data.get('recordsFiltered', 'N/A')
+    df_new['UF'] = 'RJ'  # Add state column
 
     # Combine new data with the old DataFrame
     df_complete = pd.concat([df_new, old_df], ignore_index=True)

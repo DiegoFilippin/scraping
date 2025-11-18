@@ -86,7 +86,7 @@ def scrape_obituaries_fixed():
             
             # <<< MODIFIED >>> Only write header if the file is new
             if not file_exists or len(existing_names) == 0:
-                writer.writerow(['falecido', 'nome_mae', 'nome_pai', 'idade', 'data_de_falecimento'])
+                writer.writerow(['falecido', 'nome_mae', 'nome_pai', 'idade', 'data_de_falecimento', 'UF'])
                 print("Wrote CSV header.")
             
             # 6. Iterate through the rows in blocks of 11
@@ -124,7 +124,7 @@ def scrape_obituaries_fixed():
                         idade = age_match.group(0) if age_match else "Não informado"
                         
                         # 9. Write the data to the CSV
-                        writer.writerow([falecido, nome_mae, nome_pai, idade, data_falecimento])
+                        writer.writerow([falecido, nome_mae, nome_pai, idade, data_falecimento, 'PR'])
                         
                         # 10. Add to our sets to avoid duplicates *within the same run*
                         existing_names.add(falecido)

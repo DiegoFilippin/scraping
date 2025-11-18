@@ -30,7 +30,7 @@ PROCESSED_CSV = 'obituaries.csv'
 CONSECUTIVE_DUPLICATE_STOP = 20
 
 # CSV column order for saving
-FINAL_COLUMNS = ['name', 'age', 'date of death']
+FINAL_COLUMNS = ['name', 'age', 'date of death', 'UF']
 # ---------------------
 
 # Set up basic logging
@@ -148,7 +148,7 @@ def scrape_urbam_results(driver, existing_data_set: set) -> list:
         else:
             # This is a new row
             consecutive_duplicates = 0 # Reset counter
-            row = {"name": name, "age": age, "date of death": date_of_death}
+            row = {"name": name, "age": age, "date of death": date_of_death, "UF": "SP"}
             new_rows.append(row)
             logging.info(f"   Found NEW entry ({idx}): {name}")
             

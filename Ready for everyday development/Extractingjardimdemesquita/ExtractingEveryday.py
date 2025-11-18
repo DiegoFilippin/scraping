@@ -28,11 +28,11 @@ def load_existing_data():
     except FileNotFoundError:
         # This is the first time running, the file doesn't exist
         print("CSV file not found. Will create a new one.")
-        return pd.DataFrame(columns=["Name", "Date"]), set()
+        return pd.DataFrame(columns=["Name", "Date", "UF"]), set()
     except pd.errors.EmptyDataError:
         # The file exists but is empty
         print("CSV file is empty. Starting fresh.")
-        return pd.DataFrame(columns=["Name", "Date"]), set()
+        return pd.DataFrame(columns=["Name", "Date", "UF"]), set()
 
 
 def scrape_obituaries():
@@ -109,7 +109,8 @@ def scrape_obituaries():
                         # print(f"  -> NEW: {name}") # Uncomment for debugging
                         new_data_list.append({
                             "Name": name,
-                            "Date": date
+                            "Date": date,
+                            "UF": "RJ"
                         })
                         # Add to the set so we don't add duplicates
                         # from this *same scraping session*

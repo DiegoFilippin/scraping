@@ -42,6 +42,10 @@ try:
     # Rename
     if 'estado' in df_final.columns:
         df_final.rename(columns={'estado': 'UF'}, inplace=True)
+    
+    # Add UF column if it doesn't exist
+    if 'UF' not in df_final.columns:
+        df_final['UF'] = 'RS'
 
     # Reorder
     desired_order = [

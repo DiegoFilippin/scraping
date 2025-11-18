@@ -52,7 +52,7 @@ def scrape_obituaries():
     """
     url = "https://farrapo.com.br/obituario.html#lista"
     output_filename = 'obituaries.csv'
-    headers = ['name', 'date_of_death', 'date_of_birth', 'age', 'filiacao', 'conjuge', 'filhos']
+    headers = ['name', 'date_of_death', 'date_of_birth', 'age', 'filiacao', 'conjuge', 'filhos', 'UF']
     CONSECUTIVE_STOP_COUNT = 20
     
     # --- Setup Selenium ---
@@ -180,8 +180,8 @@ def scrape_obituaries():
                         filhos = get_data_by_label(entry, 'Filhos:')
                         
                         # --- Check against existing data ---
-                        scraped_row_list = [name, date_of_death, date_of_birth, age, filiacao, conjuge, filhos]
-                        scraped_row_tuple = tuple(scraped_row_list)
+                        scraped_row_list = [name, date_of_death, date_of_birth, age, filiacao, conjuge, filhos, 'RS']
+                        scraped_row_tuple = tuple(scraped_row_list[:7])  # Exclude UF from comparison
                         
                         if scraped_row_tuple in existing_rows:
                             consecutive_match_count += 1

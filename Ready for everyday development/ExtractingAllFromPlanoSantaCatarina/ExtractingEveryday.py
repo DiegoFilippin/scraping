@@ -35,7 +35,7 @@ CONSECUTIVE_MATCH_STOP_COUNT = 20
 SCRAPE_LIMIT = 500
 
 # CSV column order for saving
-FINAL_COLUMNS = ['date', 'name', 'link', 'date of birth', 'age']
+FINAL_COLUMNS = ['date', 'name', 'link', 'date of birth', 'age', 'UF']
 # ---------------------
 
 # Set up basic logging
@@ -346,7 +346,8 @@ def main():
                 'name': name, # Use the (potentially fixed) name
                 'link': full_link,
                 'date of birth': dob,
-                'age': age
+                'age': age,
+                'UF': 'SC'
             }
             new_obituaries_found.append(new_item_data)
             

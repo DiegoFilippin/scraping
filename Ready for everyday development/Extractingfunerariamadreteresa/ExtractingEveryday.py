@@ -240,11 +240,14 @@ def main():
         
         # Ensure columns are ordered nicely
         cols = ["Name", "Date_of_Birth", "Date_of_Death", "Age", "Profession", 
-                "Pais", "Cônjuge", "Filhos", "Genros_Noras", "Netos", "Bisnetos", "Irmãos", "Outros_Familiares", "Other_Details"]
+                "Pais", "Cônjuge", "Filhos", "Genros_Noras", "Netos", "Bisnetos", "Irmãos", "Outros_Familiares", "Other_Details", "UF"]
         
         # Add missing cols to df if they don't exist
         for c in cols:
             if c not in new_df.columns: new_df[c] = ""
+        
+        # Add UF column with state value
+        new_df['UF'] = 'RS'
             
         new_df = new_df[cols] # Reorder
 

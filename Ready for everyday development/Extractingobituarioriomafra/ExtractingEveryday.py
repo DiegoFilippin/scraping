@@ -39,7 +39,7 @@ def scrape_and_update_all(url, output_file):
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
     }
     
-    csv_headers = ['name', 'idade', 'data_do_falecimento']
+    csv_headers = ['name', 'idade', 'data_do_falecimento', 'UF']
     
     # 1. Load existing data
     existing_rows_set = load_existing_data(output_file)
@@ -104,7 +104,7 @@ def scrape_and_update_all(url, output_file):
                 if row_tuple not in existing_rows_set:
                     # This is a new entry
                     # print(f"  + New Entry: {name}") # This might be too noisy
-                    new_rows_to_add.append([name, idade, data_falecimento])
+                    new_rows_to_add.append([name, idade, data_falecimento, 'SC'])
                     existing_rows_set.add(row_tuple) # Add to set to avoid dupes in this run
                     total_new_entries += 1
                 else:

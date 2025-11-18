@@ -26,7 +26,7 @@ def calculate_age(dob_str, dod_str):
 
 def load_existing_data(filename):
     """Loads existing CSV data into a DataFrame and a Set for quick lookup."""
-    columns = ['name', 'date_of_birth', 'date_of_death', 'age']
+    columns = ['name', 'date_of_birth', 'date_of_death', 'age', 'UF']
     
     if not os.path.exists(filename):
         print("No existing CSV found. Starting fresh.")
@@ -113,7 +113,8 @@ def run_scraper():
                         'name': name,
                         'date_of_birth': dob,
                         'date_of_death': dod,
-                        'age': age
+                        'age': age,
+                        'UF': 'PR'
                     })
 
                 # Check the stopping condition

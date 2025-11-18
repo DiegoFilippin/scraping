@@ -13,7 +13,7 @@ from bs4 import BeautifulSoup
 # --- Configuration ---
 URL = "https://www.novafuneraria.com.br/falecimentos/"
 OUTPUT_FILE = 'obituaries.csv'
-COLUMNS = ['gender', 'name', 'death_date', 'death_time', 'city', 'age', 'marital_status_info', 'deixa', 'birth_date']
+COLUMNS = ['gender', 'name', 'death_date', 'death_time', 'city', 'age', 'marital_status_info', 'deixa', 'birth_date', 'UF']
 
 # --- Setup Logging ---
 logging.basicConfig(level=logging.INFO, 
@@ -292,6 +292,7 @@ def main():
                         record['marital_status_info'], record['deixa'] = parse_family_details(combined_info)
 
                     # --- Add to new records list ---
+                    record['UF'] = 'SP'  # Add state
                     new_records.append(record)
                 
             else:

@@ -89,7 +89,7 @@ def scrape_with_selenium():
         with open(csv_filename, 'a', newline='', encoding='utf-8') as f:
             writer = csv.writer(f)
             if not file_exists:
-                writer.writerow(['Name', 'Date of Birth', 'Date of Death', 'Age', 'City'])
+                writer.writerow(['Name', 'Date of Birth', 'Date of Death', 'Age', 'City', 'UF'])
 
             while True:
                 print(f"Scraping page {page_number}...")
@@ -139,7 +139,7 @@ def scrape_with_selenium():
                     if record_tuple in all_records_seen:
                         consecutive_duplicates += 1
                     else:
-                        writer.writerow([name, dob, dod, age, city])
+                        writer.writerow([name, dob, dod, age, city, 'RS'])
                         all_records_seen.add(record_tuple)
                         consecutive_duplicates = 0
                         new_records_found_on_page += 1
