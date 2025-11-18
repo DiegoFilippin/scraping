@@ -139,7 +139,8 @@ def scrape_urbam_results(driver, existing_data_set: set) -> list:
             continue # Skip if we don't even have a name
         
         # --- Duplicate Check Logic ---
-        current_tuple = (name, age, date_of_death)
+        # The tuple must match the structure of the set (name, age, date, UF)
+        current_tuple = (name, age, date_of_death, "SP")
         
         if current_tuple in existing_data_set:
             consecutive_duplicates += 1
