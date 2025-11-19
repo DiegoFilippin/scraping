@@ -5,7 +5,9 @@ import os  # Needed to check if the file exists
 
 # --- Configuration ---
 URL = "https://parquedasaudade.ddns.net/sepultadoslista"
-OUTPUT_CSV_FILE = "sepultados.csv"
+OUTPUT_CSV_FILE = "obituaries.csv"
+# Note: Only these fields are used for duplicate detection
+# UF column is excluded since it doesn't exist in newly scraped data
 FIELD_NAMES = ["nome", "data", "local"]
 
 # --- Loop Control ---

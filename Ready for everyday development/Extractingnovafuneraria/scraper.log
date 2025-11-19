@@ -52,3 +52,12 @@
 2025-11-18 13:23:50,626 - INFO - Successfully saved 1623 total unique records to obituaries.csv.
 2025-11-18 13:23:50,626 - INFO - No new unique records were added.
 2025-11-18 13:23:50,626 - INFO - Removed 855 duplicate records.
+2025-11-19 09:48:51,878 - INFO - Loaded 822 existing unique records from obituaries.csv.
+2025-11-19 09:48:51,878 - INFO - Navigating to https://www.novafuneraria.com.br/falecimentos/
+2025-11-19 09:48:58,367 - INFO - Clicked 'Aceitar' cookie button.
+2025-11-19 09:49:00,631 - INFO - Found 4 content areas, totaling 5359 <p> tags.
+2025-11-19 09:49:00,712 - INFO - WebDriver closed.
+2025-11-19 09:49:00,712 - INFO - Found 856 new potential records.
+2025-11-19 09:49:00,721 - INFO - Successfully saved 823 total unique records to obituaries.csv.
+2025-11-19 09:49:00,721 - INFO - Added 1 new unique records.
+2025-11-19 09:49:00,721 - INFO - Removed 855 duplicate records.
